@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 0
+    path: Assets/Photon/FusionAddons/Spaces/Samples/Spaces/Scenes/defaultSpace.unity
+    guid: 3eb4d50392881364c8a92d4561751eba
+  - enabled: 0
+    path: Assets/Photon/FusionAddons/Spaces/Samples/Spaces/Scenes/blueSpace.unity
+    guid: 97fad1aab435e274a8b9a1c573519ed9
+  - enabled: 0
+    path: Assets/Photon/FusionAddons/Spaces/Samples/Spaces/Scenes/redSpace.unity
+    guid: 4001664be575d6a45bd7f7def712a344
+  - enabled: 0
+    path: Assets/Photon/FusionAddons/XRShared/Samples/XRHandsSynchronization/Scenes/DemoXRHands.unity
+    guid: b3c90c54a9e514173be1079006f22c85
+  - enabled: 1
+    path: Assets/Scenes/Turtorial.unity
+    guid: 5bdce2414132af44fa6b2d06a3813bd3
+  - enabled: 1
+    path: Assets/Scenes/DemoXRHands.unity
+    guid: c70d815f9cc393043af86db4fe5d6eb0
+  m_configObjects:
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: f7c99e3480555744e9a379ea516af73e, type: 2}
+    com.unity.xr.openxr.settings4: {fileID: 11400000, guid: 556f3dfeff662654c848f4e4f84449fc, type: 2}
+  m_UseUCBPForAssetBundles: 0

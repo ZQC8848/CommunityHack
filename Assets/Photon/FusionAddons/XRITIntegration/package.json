@@ -1,0 +1,33 @@
+{
+    "name": "com.photonengine.prototyping.addon.xritintegration",
+    "version": "2.0.1",
+    "displayName": "XRITIntegration",
+    "description": "This addons allows to use Unity XR Interaction Toolkit in a multi-user context",
+    "unity": "6.0",
+    "documentationUrl": "doc.photonengine.com/fusion/current/industries-samples/industries-addons/fusion-industries-addons-xritintegration",
+    "dependencies": {
+
+    },
+   "keywords": [
+      "Fusion",
+      "Photon",
+      "Network"
+    ],
+    "author": {
+      "name": "XR prototyping add-ons for Fusion",
+      "email": "sebastien.poivre@exitgames.com",
+      "url": "https://doc.photonengine.com/fusion/current/industries-samples/industries-addons/fusion-industries-addons-xrshared"
+    },
+    "samples": [
+      {
+          "displayName": "XRITIntegration",
+          "description": "This demo scene is a ready-to-use modified version of the Unity XRIT Starter demo scene",
+          "path": "Samples/XRITIntegration/Scenes"
+      },
+      {
+          "displayName": "XRITIntegration with UI synchronization",
+          "description": "This demo scene is a ready-to-use modified version of the Unity XRIT Starter demo scene, also including the toggle button and UI sync (requires the UIsynchronization add-on)",
+          "path": "Samples/UIsynchronization/Scenes"
+      }
+    ]
+  }

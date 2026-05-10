@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e0e22ae94baedcc4f8043346fef693e5, type: 3}
+  m_Name: SealRec
+  m_EditorClassIdentifier: Assembly-CSharp::HandPoseSnapshot
+  bones:
+  - boneName: Right Hand Tracking
+    localRotation: {x: -0, y: -0, z: -0, w: 1}
+  - boneName: R_Wrist
+    localRotation: {x: 0.103234544, y: 0.3945176, z: 0.8631452, w: -0.29779014}
+  - boneName: R_IndexMetacarpal
+    localRotation: {x: 0, y: 0, z: 0, w: 1}
+  - boneName: R_IndexProximal
+    localRotation: {x: 0.22452727, y: 0.025480863, z: 0.032140464, w: 0.97360426}
+  - boneName: R_IndexIntermediate
+    localRotation: {x: 0.06405267, y: 0.0055309795, z: -0.02611452, w: 0.99758947}
+  - boneName: R_IndexDistal
+    localRotation: {x: -0.06863048, y: 0.027099025, z: -0.016076637, w: 0.9971445}
+  - boneName: R_IndexTip
+    localRotation: {x: 0, y: 0, z: 0, w: 1}
+  - boneName: Toucher
+    localRotation: {x: 0, y: 0, z: 0, w: 1}
+  - boneName: R_LittleMetacarpal
+    localRotation: {x: 0.018311802, y: 0.14034283, z: -0.20703596, w: 0.9680417}
+  - boneName: R_LittleProximal
+    localRotation: {x: 0.61739296, y: 0.054686066, z: 0.04486873, w: 0.78346807}
+  - boneName: R_LittleIntermediate
+    localRotation: {x: 0.7019638, y: 0.00275565, z: -0.089102164, w: 0.7066117}
+  - boneName: R_LittleDistal
+    localRotation: {x: 0.4251735, y: -0.044192825, z: 0.0021251591, w: 0.90402985}
+  - boneName: R_LittleTip
+    localRotation: {x: 0, y: 0, z: 0, w: 1}
+  - boneName: R_MiddleMetacarpal
+    localRotation: {x: 0, y: 0, z: 0, w: 1}
+  - boneName: R_MiddleProximal
+    localRotation: {x: 0.31840584, y: 0.000006332994, z: -0.007572552, w: 0.94792426}
+  - boneName: R_MiddleIntermediate
+    localRotation: {x: -0.0019423664, y: 0.0043784883, z: -0.011228416, w: 0.9999255}
+  - boneName: R_MiddleDistal
+    localRotation: {x: -0.088528045, y: 0.004416475, z: -0.034776513, w: 0.99545664}
+  - boneName: R_MiddleTip
+    localRotation: {x: 0, y: 0, z: 0, w: 1}
+  - boneName: R_Palm
+    localRotation: {x: 0, y: 0, z: 0, w: 1}
+  - boneName: R_RingMetacarpal
+    localRotation: {x: 0, y: 0, z: 0, w: 1}
+  - boneName: R_RingProximal
+    localRotation: {x: 0.5839408, y: 0.045418955, z: -0.08873984, w: 0.8056522}
+  - boneName: R_RingIntermediate
+    localRotation: {x: 0.77033544, y: -0.023916803, z: -0.04079372, w: 0.63588303}
+  - boneName: R_RingDistal
+    localRotation: {x: 0.4890819, y: -0.027823554, z: -0.02700083, w: 0.8713758}
+  - boneName: R_RingTip
+    localRotation: {x: 0, y: 0, z: 0, w: 1}
+  - boneName: R_ThumbMetacarpal
+    localRotation: {x: 0.11954787, y: -0.38302895, z: 0.6877561, w: 0.60497}
+  - boneName: R_ThumbProximal
+    localRotation: {x: 0.5284124, y: 0.015517024, z: -0.071741365, w: 0.845809}
+  - boneName: R_ThumbDistal
+    localRotation: {x: 0.37703535, y: -0.02479804, z: 0.0675179, w: 0.9234018}
+  - boneName: R_ThumbTip
+    localRotation: {x: 0, y: 0, z: 0, w: 1}
+  - boneName: GrabVolumeBig
+    localRotation: {x: -0, y: -0, z: -0, w: 1}
+  - boneName: GrabVolumeSmall
+    localRotation: {x: 0, y: 0, z: 0, w: 1}
+  - boneName: RightHand
+    localRotation: {x: 0, y: -0, z: -0, w: 1}

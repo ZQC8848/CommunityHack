@@ -1,0 +1,183 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.XR.Hands;
+
+/// <summary>
+/// 手部输入路由层，每只手挂一个。
+/// 自身不做任何手势检测，所有手势由 XRI HandPoseDetector 负责。
+///
+/// 职责：
+///  1. 轨迹模块 — 接收绘制手势的进入/退出事件，录制轨迹并识别，
+///               结果写入 GlobalSpellState[handSide].spellTag
+///  2. 手势路由 — 接收各手势的进入/退出事件，查 GlobalSpellState，
+///               有 tag 则从 SpellRegistry 取对应 Behaviour 执行
+///
+/// Setup：
+///  1. 设置 Hand Side（Left / Right）
+///  2. 可选：将 Main Camera 拖入 Head Transform（留空则自动获取）
+///  3. 为每种手势添加一个 XRI HandPoseDetector，
+///     将其 poseDetected / poseLost 事件连到本脚本对应的 On___Enter / On___Exit 方法
+/// </summary>
+public class HandInput : MonoBehaviour
+{
+    [Header("Hand Side")]
+    [SerializeField] HandSide handSide;
+
+    [Header("头部参考（留空则自动获取 Main Camera）")]
+    [SerializeField] Transform headTransform;
+
+    [Header("语音输入（可选）")]
+    [SerializeField] STTClient sttClient;
+
+    [Header("轨迹可视化")]
+    [SerializeField] float lineWidth = 0.005f;
+    [SerializeField] Color lineColor = Color.cyan;
+
+    // ── 轨迹识别 ─────────────────────────────────────────────────
+    readonly GestureRecognition gestureRecognition = new GestureRecognition();
+    readonly List<GestureRecognition.Point_2D> trajectory = new List<GestureRecognition.Point_2D>();
+    Transform gestureReferenceTransform;
+    bool isDrawing;
+
+    // ── 可视化 ───────────────────────────────────────────────────
+    LineRenderer lineRenderer;
+
+    // ── 手势路由 ─────────────────────────────────────────────────
+    SpellBehaviour activeBehaviour;
+
+    // ── XR Hands ─────────────────────────────────────────────────
+    XRHandSubsystem handSubsystem;
+
+    void Start()
+    {
+        gestureReferenceTransform = new GameObject($"GestureRef_{handSide}").transform;
+
+        if (headTransform == null)
+            headTransform = Camera.main?.transform;
+
+        var subsystems = new List<XRHandSubsystem>();
+        SubsystemManager.GetSubsystems(subsystems);
+        if (subsystems.Count > 0)
+            handSubsystem = subsystems[0];
+
+        // LineRenderer 初始化
+        lineRenderer = gameObject.AddComponent<LineRenderer>();
+        lineRenderer.startWidth = lineWidth;
+        lineRenderer.endWidth   = lineWidth;
+        lineRenderer.material   = new Material(Shader.Find("Sprites/Default"));
+        lineRenderer.startColor = lineColor;
+        lineRenderer.endColor   = lineColor;
+        lineRenderer.positionCount = 0;
+        lineRenderer.useWorldSpace = true;
+    }
+
+    void Update()
+    {
+        if (isDrawing)
+            RecordPoint();
+    }
+
+    // ════════════════════════════════════════════════════════════
+    // 轨迹模块 — 由 XRI HandPoseDetector 事件调用（Seal 手势）
+    // ════════════════════════════════════════════════════════════
+
+    /// <summary>绘制手势进入 → poseDetected 连这里</summary>
+    public void OnSealEnter()
+    {
+        isDrawing = true;
+        trajectory.Clear();
+        lineRenderer.positionCount = 0;
+        lineRenderer.startColor = lineColor;
+        lineRenderer.endColor   = lineColor;
+        gestureReferenceTransform.position = headTransform.position;
+        gestureReferenceTransform.rotation = headTransform.rotation;
+        sttClient?.StartRecording();
+    }
+
+    /// <summary>绘制手势退出 → poseLost 连这里</summary>
+    public void OnSealExit()
+    {
+        isDrawing = false;
+        sttClient?.StopRecording();
+        if (trajectory.Count == 0) return;
+
+        var result = gestureRecognition.recognize_gesture(
+            trajectory,
+            new List<GestureRecognition.Point_3D>()
+        );
+
+        Debug.Log($"[HandInput:{handSide}] 识别结果: {result.type} (score={result.score:F2}, points={trajectory.Count})");
+
+        // 识别后改变线条颜色给反馈
+        bool recognized = result.type != GestureRecognition.Gesture.unknown;
+        lineRenderer.startColor = recognized ? Color.green : Color.red;
+        lineRenderer.endColor   = recognized ? Color.green : Color.red;
+
+        if (recognized)
+        {
+            GlobalSpellState.SetSpellTag(handSide, result.type.ToString());
+            Debug.Log($"[HandInput:{handSide}] SpellTag 已写入: {GlobalSpellState.Get(handSide).spellTag}");
+        }
+    }
+
+    void RecordPoint()
+    {
+        if (handSubsystem == null) return;
+
+        var xrHand = handSide == HandSide.Left ? handSubsystem.leftHand : handSubsystem.rightHand;
+        if (!xrHand.GetJoint(XRHandJointID.IndexTip).TryGetPose(out Pose pose)) return;
+
+        const float scale = 2f;
+        Vector3 local = gestureReferenceTransform.InverseTransformPoint(pose.position) * scale;
+        trajectory.Add(new GestureRecognition.Point_2D(Time.time, local.x, local.y, local.z));
+
+        // 世界空间坐标用于 LineRenderer
+        lineRenderer.positionCount = trajectory.Count;
+        lineRenderer.SetPosition(trajectory.Count - 1, pose.position);
+    }
+
+    // ════════════════════════════════════════════════════════════
+    // 手势路由 — 由 XRI HandPoseDetector 事件调用
+    // 每种手势各一对 Enter / Exit 方法
+    // 新增手势：加一对方法，传入对应的 HandPose 枚举值即可
+    // ════════════════════════════════════════════════════════════
+
+    public void OnPalmOpenEnter() => OnPoseEnter(HandPose.PalmOpen);
+    public void OnPalmOpenExit()  => OnPoseExit();
+
+    public void OnFistEnter()     => OnPoseEnter(HandPose.Fist);
+    public void OnFistExit()      => OnPoseExit();
+
+    // ── 内部路由逻辑 ─────────────────────────────────────────────
+
+    void OnPoseEnter(HandPose pose)
+    {
+        if (activeBehaviour != null)
+        {
+            activeBehaviour.OnDeactivate();
+            activeBehaviour = null;
+        }
+
+        GlobalSpellState.SetPose(handSide, pose);
+
+        string tag = GlobalSpellState.Get(handSide).spellTag;
+        if (tag == null) return;
+
+        var behaviour = SpellRegistry.Get(tag, pose);
+        if (behaviour == null) return;
+
+        activeBehaviour = behaviour;
+        behaviour.Execute(handSide);
+    }
+
+    void OnPoseExit()
+    {
+        GlobalSpellState.SetPose(handSide, HandPose.None);
+
+        if (activeBehaviour != null)
+        {
+            activeBehaviour.OnDeactivate();
+            activeBehaviour = null;
+        }
+    }
+}

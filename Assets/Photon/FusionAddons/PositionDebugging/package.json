@@ -1,0 +1,28 @@
+{
+    "name": "com.photonengine.prototyping.addon.positiondebugging",
+    "version": "2.1.0",
+    "displayName": "PositionDebugging",
+    "description": "This addon lets you visualize the position of an object by adding a primitive (cube/sphere) at a chosen moment (at each Render, FixedUpdateNetwork, Resim, etc...)",
+    "unity": "6.0",
+    "documentationUrl": "https://doc.photonengine.com/fusion/current/industries-samples/industries-addons/fusion-industries-addons-position-debugging",
+    "dependencies": {
+
+    },
+   "keywords": [
+      "Fusion",
+      "Photon",
+      "Network"
+    ],
+    "author": {
+      "name": "XR prototyping add-ons for Fusion",
+      "email": "sebastien.poivre@exitgames.com",
+      "url": "https://doc.photonengine.com/fusion/current/industries-samples/industries-addons/fusion-industries-addons-xrshared"
+    },
+    "samples": [
+      {
+          "displayName": "PositionDebugging",
+          "description": "PositionDebugging sample",
+          "path": "Samples/PositionDebugging/Scenes"
+      }
+    ]
+  }

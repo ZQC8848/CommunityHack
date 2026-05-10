@@ -1,0 +1,53 @@
+Sensei NPCCharacter - DialogueSteps Backup
+==========================================
+Captured: 2026-05-07
+
+Total Steps: 14
+
+[0]  text="Welcome, newbie! I'll be your Sensei."
+     delay=0  triggerTag=""
+
+[1]  text="I hope you're ready for your first duel!"
+     delay=0  triggerTag=""
+
+[2]  text="I hope you're ready for your first duel!"   ← DUPLICATE of [1]
+     delay=0  triggerTag=""
+
+[3]  text="Follow my lead, and you will learn the path to becoming a master of magic."
+     delay=0  triggerTag=""
+
+[4]  text="Before casting a spell, you must choose your element."
+     delay=0  triggerTag=""
+
+[5]  text="Now, hold out your hand, palm up... and behold the Grimoire."
+     delay=0  triggerTag="BookOpened"
+
+[6]  text="Now, hold out your hand, palm up... and behold the Grimoire."   ← DUPLICATE of [5]
+     delay=0  triggerTag="BookOpened"
+
+[7]  text="This is the trail you can choose from, you could grip the edge and turn the page."
+     delay=0  triggerTag=""
+
+[8]  text="Perform the seal, see the effect, and draw with this gesture."
+     delay=0  triggerTag=""
+
+[9]  text="You've got it! Now, let's try a Fire Spell."
+     delay=0  triggerTag="Fire"
+
+[10] text="Great! Remember: only when the circle appears can you perform the trigger gesture."
+     delay=0  triggerTag=""
+
+[11] text="Now I will teach you how to fire the bullet."
+     delay=0  triggerTag=""
+
+[12] text="This is a precision strike. It deals massive damage, but it's incredibly hard to aim."
+     delay=0  triggerTag=""
+
+[13] text="Mimic the gesture I showed you as the circle manifests."
+     delay=0  triggerTag=""
+
+==========================================
+Issues noted:
+- Steps 0-4, 7-8, 10-13 have delay=0 and no triggerTag → will never advance
+- Step 2 is duplicate of Step 1
+- Step 6 is duplicate of Step 5

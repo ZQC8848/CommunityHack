@@ -1,0 +1,28 @@
+{
+    "name": "com.photonengine.prototyping.addon.uisynchronization",
+    "version": "2.1.0",
+    "displayName": "UISynchronization",
+    "description": "This addons provides classes to synchronize some Unity UI components like buttons, dropdown, scroll view, etc.",
+    "unity": "6.0",
+    "documentationUrl": "https://doc.photonengine.com/fusion/current/industries-samples/industries-addons/fusion-industries-addons-uisynchronization",
+    "dependencies": {
+
+    },
+   "keywords": [
+      "Fusion",
+      "Photon",
+      "Network"
+    ],
+    "author": {
+      "name": "XR prototyping add-ons for Fusion",
+      "email": "sebastien.poivre@exitgames.com",
+      "url": "https://doc.photonengine.com/fusion/current/industries-samples/industries-addons/fusion-industries-addons-xrshared"
+    },
+    "samples": [
+      {
+          "displayName": "UISynchronization",
+          "description": "UISynchronization sample",
+          "path": "Samples/UISynchronization/Scenes"
+      }
+    ]
+  }

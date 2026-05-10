@@ -1,0 +1,57 @@
+﻿Book asset collection copied from agi-spell-game
+Source project: D:\UnityProjects\agi-spell-game
+Destination: D:\UnityProjects\agi-spell-game\BookAssets_Collected
+
+Notes:
+- Folder is outside Assets to avoid duplicate Unity GUIDs in this project.
+- Assets are copied with .meta files so dependencies can be preserved when moved as a group.
+- The active Spellbook instance overrides are stored in Assets\Prefabs\PlayerObject.prefab; this player prefab was not copied because it brings unrelated player dependencies.
+
+Copied files:
+- Assets\Materials\Flat Colors.meta
+- Assets\Materials\Flat Colors\Brown.mat
+- Assets\Materials\Flat Colors\Brown.mat.meta
+- Assets\Materials\Flat Colors\Gold.mat
+- Assets\Materials\Flat Colors\Gold.mat.meta
+- Assets\Materials\ShinyLine.mat
+- Assets\Materials\ShinyLine.mat.meta
+- Assets\Materials\Spellbook Page.mat
+- Assets\Materials\Spellbook Page.mat.meta
+- Assets\Models\book open.fbx
+- Assets\Models\book open.fbx.meta
+- Assets\Prefabs\Effects.meta
+- Assets\Prefabs\Effects\SpellbookEffect.prefab
+- Assets\Prefabs\Effects\SpellbookEffect.prefab.meta
+- Assets\Prefabs\Spellbook.prefab
+- Assets\Prefabs\Spellbook.prefab.meta
+- Assets\Prefabs\SpellbookProgress.asset
+- Assets\Prefabs\SpellbookProgress.asset.meta
+- Assets\Scripts\LightCurve.cs
+- Assets\Scripts\LightCurve.cs.meta
+- Assets\Scripts\Spellbook.cs
+- Assets\Scripts\Spellbook.cs.meta
+- Assets\Scripts\SpellbookProgress.cs
+- Assets\Scripts\SpellbookProgress.cs.meta
+- Assets\SteamVR\InteractionSystem\Core\Scripts\DestroyOnParticleSystemDeath.cs
+- Assets\SteamVR\InteractionSystem\Core\Scripts\DestroyOnParticleSystemDeath.cs.meta
+- Assets\Textures\Spellbook.meta
+- Assets\Textures\Spellbook\arcane_bolt.png
+- Assets\Textures\Spellbook\arcane_bolt.png.meta
+- Assets\Textures\Spellbook\black_hole.png
+- Assets\Textures\Spellbook\black_hole.png.meta
+- Assets\Textures\Spellbook\introduction 2.png
+- Assets\Textures\Spellbook\introduction 2.png.meta
+- Assets\Textures\Spellbook\introduction.png
+- Assets\Textures\Spellbook\introduction.png.meta
+- Assets\Textures\Spellbook\levitate.png
+- Assets\Textures\Spellbook\levitate.png.meta
+- Assets\Textures\Spellbook\polymorph.png
+- Assets\Textures\Spellbook\polymorph.png.meta
+- Assets\Textures\Spellbook\shield.png
+- Assets\Textures\Spellbook\shield.png.meta
+- Assets\Textures\Spellbook\shockwave.png
+- Assets\Textures\Spellbook\shockwave.png.meta
+- Assets\Textures\Spellbook\teleport.png
+- Assets\Textures\Spellbook\teleport.png.meta
+- Assets\Textures\Spellbook\tornado.png
+- Assets\Textures\Spellbook\tornado.png.meta
