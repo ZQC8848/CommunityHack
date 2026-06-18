@@ -8300,7 +8300,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1530220319342242330, guid: d4969c23583fe1340a6ebf1d09e5dd9c, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2839915650787200049, guid: d4969c23583fe1340a6ebf1d09e5dd9c, type: 3}
+      propertyPath: m_Antialiasing
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2839915650787200049, guid: d4969c23583fe1340a6ebf1d09e5dd9c, type: 3}
       propertyPath: m_RenderPostProcessing
@@ -8384,7 +8388,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7963611876355040296, guid: d4969c23583fe1340a6ebf1d09e5dd9c, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -13405,7 +13409,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c12d929a7f62c48adbe9ff45c9a33ff0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GaussianSplatting::GaussianSplatting.Runtime.GaussianSplatRenderer
-  m_Asset: {fileID: 11400000, guid: f2e0d5c77988af645a8678dd85ea9477, type: 2}
+  m_Asset: {fileID: 11400000, guid: 23a46add8dd90d84c861f6b59ba8c1fb, type: 2}
   m_SplatScale: 1
   m_OpacityScale: 1
   m_SHOrder: 3
@@ -16213,7 +16217,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!82 &2122730337
 AudioSource:
   m_ObjectHideFlags: 0
