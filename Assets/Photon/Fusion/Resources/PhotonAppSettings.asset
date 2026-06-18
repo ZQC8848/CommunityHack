@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: PhotonAppSettings
   m_EditorClassIdentifier: 
   AppSettings:
-    AppIdFusion: 5d7cfd0d-3005-4831-9abb-0f3f23c0c2fd
+    AppIdFusion: 3e455cb8-8844-4c37-80ab-480b3b91ea76
     AppIdChat: 
     AppIdVoice: 
     AppVersion: 

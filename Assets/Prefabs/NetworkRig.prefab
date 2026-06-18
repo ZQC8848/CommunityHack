@@ -89,7 +89,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd86962d0e2b4e37a5a0453fc7ddf120, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlastDamageEffect
-  damage: 20
+  damage: 12
   radius: 5
   hitMask:
     serializedVersion: 2
@@ -676,7 +676,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d3fdbc582a04ff392238c1369fffce8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BeamDamageEffect
-  damagePerTick: 5
+  damagePerTick: 2
   tickInterval: 0.1
   beamRadius: 0.25
   hitMask:

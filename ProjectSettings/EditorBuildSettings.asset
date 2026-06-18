@@ -17,12 +17,15 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Photon/FusionAddons/XRShared/Samples/XRHandsSynchronization/Scenes/DemoXRHands.unity
     guid: b3c90c54a9e514173be1079006f22c85
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Turtorial.unity
     guid: 5bdce2414132af44fa6b2d06a3813bd3
   - enabled: 1
-    path: Assets/Scenes/DemoXRHands.unity
+    path: Assets/Scenes/Lobby.unity
     guid: c70d815f9cc393043af86db4fe5d6eb0
+  - enabled: 1
+    path: Assets/Scenes/EntranceScene.unity
+    guid: 99c9720ab356a0642a771bea13969a05
   m_configObjects:
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: f7c99e3480555744e9a379ea516af73e, type: 2}
     com.unity.xr.openxr.settings4: {fileID: 11400000, guid: 556f3dfeff662654c848f4e4f84449fc, type: 2}

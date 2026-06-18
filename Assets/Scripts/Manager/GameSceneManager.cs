@@ -22,4 +22,9 @@ public class GameSceneManager : MonoBehaviour
     {
         UnityEngine.SceneManagement.SceneManager.LoadScene(tutorialSceneName);
     }
+    
+    public void LoadCustomScene(string sceneName)
+    {
+        UnityEngine.SceneManagement.SceneManager.LoadScene(sceneName);
+    }
 }
